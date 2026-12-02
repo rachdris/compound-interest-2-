@@ -1326,20 +1326,22 @@ body.vlook .calc h2{font-size:22px}
   /* v7: investing and borrowing as plain text under one heading, each ending in
      a signpost to its full lesson. Everything at the text width except the
      scrolling chart. */
-  .vt .prose .sublab{margin:1.6em 0 .35em;font-size:12px;font-weight:700;
+  .vt .prose .sublab{margin:2.3em 0 .4em;font-size:14px;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase;color:var(--v-green)}
   .vt .prose .sublab + p{margin-top:0}
-  .vt .prose a.sign{display:block;position:relative;margin:1em 0 1.2em;
-    padding:13px 44px 13px 18px;background:#fff;border:1px solid var(--v-line);
-    border-left:3px solid var(--v-green);border-radius:0 14px 14px 0;text-decoration:none}
-  .vt .prose a.sign:hover{background:var(--v-green-soft)}
-  .vt .prose a.sign .slab{display:block;font-size:11px;font-weight:700;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--v-muted)}
-  .vt .prose a.sign .sname{display:block;margin-top:2px;font-family:var(--v-serif);
-    font-weight:700;font-size:18px;line-height:1.3;color:var(--v-ink)}
-  .vt .prose a.sign::after{content:"";position:absolute;right:20px;top:50%;
-    width:8px;height:8px;margin-top:-4px;border-top:2px solid var(--v-green);
-    border-right:2px solid var(--v-green);transform:rotate(45deg)}
+  .vt .prose a.sign{display:block;width:fit-content;margin:.4em 0 1.2em;
+    font-size:16.5px;font-weight:600;color:var(--v-green);text-decoration:none}
+  .vt .prose a.sign .sname{text-decoration:underline;text-decoration-thickness:1px;
+    text-underline-offset:3px}
+  .vt .prose a.sign .sname::after{content:"\2192";display:inline-block;margin-left:.3em;
+    text-decoration:none}
+  .vt .prose a.sign:hover .sname{text-decoration-thickness:2px}
+  /* rule of 72 inside the tip: same fraction style as the math accordion, lighter box */
+  .vt .prose .callout .formula.r72{margin:.7em 0;padding:12px 14px;background:#fff;
+    border:0;font-size:18px;gap:.4em}
+  .vt .prose .callout .formula.r72 .word{font-weight:600}
+  .vt .prose .callout .formula.r72 .frac > .num,.vt .prose .callout .formula.r72 .frac > .den{padding:.05em .4em}
+  .vt .prose .callout .formula.r72 .frac > .num{border-bottom-width:1.5px}
 
   /* calculator: Vercel card. Label left, value right on ruled rows,
      navy result block with a large serif figure. */
@@ -1555,14 +1557,22 @@ body.vlook .calc h2{font-size:22px}
           </div>
         </div>
         <h3>Where else compounding shows up</h3>
-        <p>The same idea applies when you invest and with some kinds of debt.</p>
+        <p>The same idea applies when you invest, with some kinds of debt, and with inflation.</p>
         <p class="sublab">When you invest</p>
         <p>When you invest in the stock market, your money grows through investment returns (like dividends and rising stock prices) rather than a fixed interest rate. Returns that stay invested earn returns of their own, often called <strong>compound growth</strong>. But returns change from year to year, so growth isn't steady or guaranteed and losses can compound too.</p>
         <p class="sublab">When you borrow</p>
         <p><strong>Compounding can also work against you</strong>. When you carry a balance on a credit card or a line of credit, interest is calculated on the unpaid balance and added to what you owe. The next month, you're charged interest on that larger balance. If your payments don't cover the new interest, your debt grows faster over time.</p>
         <a class="sign" href="#">
-          <span class="slab">Related lesson</span>
           <span class="sname">What do credit cards really cost?</span></a>
+        <p class="sublab">When prices rise</p>
+        <p>Inflation, prices increasing over time, compounds the same way. Each year's price increase builds on prices that have already gone up, so a rate of 2% or 3% a year adds up over time, and the same amount of money buys less.</p>
+        <a class="sign" href="#">
+          <span class="sname">What is inflation and why does it matter?</span></a>
+        <div class="callout"><span class="ctitle">Tip: Rule of 72</span>
+          <p>The rule of 72 lets you estimate how long it takes for an amount to double.</p>
+          <div class="formula r72"><span class="frac"><span class="num">72</span><span class="den">annual rate</span></span><span class="op">&asymp;</span><span class="word">years to double</span></div>
+          <p>At 5% interest, money doubles in about 14 years. If inflation is 2% a year, prices double in about 36 years.</p>
+        </div>
         <details class="math">
           <summary>The math behind compounding</summary>
           <div class="dbody">
