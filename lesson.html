@@ -8,7 +8,7 @@
   interest. How it differs from simple interest, what compounding frequency
   changes, and what waiting a year to start costs." />
 <meta name="theme-color" content="#0D3B4F" />
-<title>How compound interest works (v5)</title>
+<title>How compound interest works | Pinecone by Stanford</title>
 <style>
 /* ============================================================================
    Pinecone site mockup | Learn / Tools / About
@@ -1250,6 +1250,7 @@ body.vlook .calc h2{font-size:22px}
     --v-muted:color-mix(in srgb,#0c3441 68%,#fff);
     --v-line:color-mix(in srgb,#0c3441 12%,#fff);
     --v-green-soft:color-mix(in srgb,#14614f 9%,#fff);
+    --v-calc:#F5F1E6;
     --v-serif:"Source Serif 4",Georgia,serif;
     --v-sans:"Source Sans 3",system-ui,sans-serif;
   }
@@ -1343,10 +1344,13 @@ body.vlook .calc h2{font-size:22px}
   .vt .prose .callout .formula.r72 .frac > .num,.vt .prose .callout .formula.r72 .frac > .den{padding:.05em .4em}
   .vt .prose .callout .formula.r72 .frac > .num{border-bottom-width:1.5px}
 
+  .vt .mathafter{margin-top:28px}
   /* calculator: Vercel card. Label left, value right on ruled rows,
      navy result block with a large serif figure. */
-  .vt .calc.ciw{font-family:var(--v-sans);background:#fff;border:1px solid var(--v-line);
-    border-radius:18px;padding:22px 24px;color:var(--v-ink)}
+  .vt .calc.ciw{font-family:var(--v-sans);background:var(--v-calc);border:0;
+    border-radius:18px;padding:26px 28px;color:var(--v-ink)}
+  /* Rules and input lines a step darker so they still show on the tint. */
+  .vt .calc.ciw{--v-line:color-mix(in srgb,#0c3441 16%,var(--v-calc))}
   .vt .calc.ciw h2{font-family:var(--v-serif);font-weight:700;font-size:22px;
     line-height:1.18;color:var(--v-ink)}
   .vt .ciw .clede{font-size:15px;color:var(--v-muted)}
@@ -1354,6 +1358,20 @@ body.vlook .calc h2{font-size:22px}
   .vt .ciw .cfield{display:flex;align-items:center;justify-content:space-between;
     gap:12px;margin:0;padding:10px 0;border-bottom:1px solid var(--v-line)}
   .vt .ciw .cfield label{font-size:16px;font-weight:600;color:var(--v-ink)}
+  /* Tap-to-open hint, so it works on phones and with a keyboard (hover tooltips do not). */
+  .vt .ciw .clabwrap{display:block;white-space:nowrap}
+  /* The label may break only between its two words, so the ? stays with "frequency". */
+  .vt .ciw .clabwrap label{display:inline}
+  .vt .ciw .clabwrap .cww{white-space:normal}
+  .vt .ciw .cinfo{display:inline-flex;align-items:center;justify-content:center;vertical-align:-4px;
+    flex:none;width:22px;height:22px;min-width:0;min-height:0;padding:0;margin:0 0 0 7px;
+    border:1.5px solid var(--v-muted);border-radius:50%;background:transparent;box-shadow:none;
+    font:italic 700 14px/1 var(--v-serif);color:var(--v-muted);cursor:pointer;position:relative}
+  .vt .ciw .cinfo::before{content:"";position:absolute;inset:-11px}
+  .vt .ciw .cinfo:hover,.vt .ciw .cinfo[aria-expanded="true"]{border-color:var(--v-ink);color:var(--v-ink)}
+  .vt .ciw .cinfo:focus-visible{outline:2px solid var(--v-green);outline-offset:2px}
+  .vt .ciw .cfhint{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--v-muted)}
+  .vt .ciw .cfhint[hidden]{display:none}
   .vt .ciw .cin{flex:none;width:130px;margin:0;background:transparent;border:0;
     border-radius:0;border-bottom:2px solid var(--v-line);overflow:visible;
     align-items:baseline;box-shadow:none}
@@ -1369,6 +1387,8 @@ body.vlook .calc h2{font-size:22px}
   .vt .ciw .conote{font-size:16px;margin-top:12px;
     color:color-mix(in srgb,#fff 82%,#0c3441)}
   .vt .ciw .clegend{font-size:14px;color:var(--v-ink)}
+  .vt .ciw .citem{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .vt .ciw .citem .ckey{margin:0}
   .vt .ciw .creset{padding:0;border:0;background:none;border-radius:0;
     font:600 14px/1.4 var(--v-sans);color:var(--v-green);text-decoration:underline;
     text-underline-offset:2px}
@@ -1428,6 +1448,31 @@ body.vlook .calc h2{font-size:22px}
   .vt .prose .sb .dots button[aria-current="step"]{background:var(--ink)}
   .vt .prose .sb .dots button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
   @media (prefers-reduced-motion: reduce){ .vt .prose .sb *{transition:none!important} }
+  /* Phones: the chart is pinned under the header at full width and the steps
+     scroll up beneath it as cards, so text never covers the chart. */
+  @media (max-width:700px){
+    .vt .prose .sb{width:auto}
+    .vt .prose .sb .layout{flex-direction:column;gap:0}
+    .vt .prose .sb .stage{order:-1;position:sticky;top:var(--hdr,60px);z-index:2;
+      background:#fff;padding:8px 0 10px;box-shadow:0 10px 10px -10px rgba(12,52,65,.18)}
+    .vt .prose .sb .sticky{position:static;gap:8px}
+    .vt .prose .sb svg{max-height:none}
+    .vt .prose .sb .legend{padding-left:0;gap:4px 14px;min-height:44px;align-content:flex-start}
+    .vt .prose .sb .steps{flex:none;padding:0 0 45vh;position:relative;z-index:1}
+    .vt .prose .sb .step{min-height:70vh;align-items:flex-start;padding-top:24px}
+    .vt .prose .sb .step p{background:#fff;border:1px solid var(--line);border-radius:12px;
+      padding:14px 16px;box-shadow:0 2px 12px rgba(12,52,65,.08);font-size:17px;opacity:.5;flex:1}
+    .vt .prose .sb .step.active p{opacity:1}
+  }
+  /* Pill under the title saying the page has a calculator; jumps to it. */
+  .vt .hastool{margin:-10px 0 26px}
+  .vt .hastool a{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;
+    border-radius:999px;background:var(--v-green-soft);color:var(--v-green);
+    font:600 14px/1.2 var(--v-sans);text-decoration:none}
+  .vt .hastool a:hover{background:color-mix(in srgb,#14614f 16%,#fff)}
+  .vt .hastool a:focus-visible{outline:2px solid var(--v-green);outline-offset:2px}
+  .vt .hastool svg{width:15px;height:15px;flex:none}
+  .vt #calculator{scroll-margin-top:84px}
 </style>
 <!-- Same font files the Vercel lesson loads: serif at 600/700, not the 900 the
      rest of the site self-hosts. -->
@@ -1474,26 +1519,29 @@ body.vlook .calc h2{font-size:22px}
       <div class="arthead" data-edit="article heading">
         <h1>How compound interest works </h1>
       </div>
+      <p class="hastool"><a href="#calculator"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="1.5" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="4" width="6" height="2.5" rx=".5" fill="currentColor"/><circle cx="5.75" cy="9.25" r=".9" fill="currentColor"/><circle cx="8" cy="9.25" r=".9" fill="currentColor"/><circle cx="10.25" cy="9.25" r=".9" fill="currentColor"/><circle cx="5.75" cy="11.75" r=".9" fill="currentColor"/><circle cx="8" cy="11.75" r=".9" fill="currentColor"/><circle cx="10.25" cy="11.75" r=".9" fill="currentColor"/></svg>Includes a calculator</a></p>
 
       <!-- Copied from the Mighty lesson as the base for reworking. Claude's first
            draft is saved as compound-interest-draft1.html. -->
       <article class="prose" id="read" data-edit="article body">
-        <p>You've probably heard the advice to <em>make your money work for you.</em> <strong>Compounding </strong>is the idea behind it: growth builds on growth. You earn interest or returns not only on your original amount, but also on what it has already earned.</p>
+        <p>You've probably heard the advice to <em>make your money work for you.</em> <strong>Compounding </strong>is the idea behind this advice. You earn interest or returns on your original amount, and also on what it has already earned. Growth builds on itself.</p>
         <h3>Compound interest in action</h3>
         <div class="sb" data-sb>
         <div class="scroller" id="sb-scroller" role="group" aria-label="Chart that changes as you scroll: how compound interest works">
         <div class="layout">
           <div class="steps" id="sb-steps">
             <div class="step"><p>Say you put $1,000 into a savings account that earns 5% interest, applied once a year. After one year your balance would be <strong>$1,050</strong>. You earned <strong class="gr">$50</strong> in interest.</p></div>
-            <div class="step"><p>If you let your money grow, in the second year, the 5% interest is applied to both the initial $1,000 you put in and the $50 you earned. So after year two, your balance would be <strong>$1,102.50</strong>.</p></div>
-            <div class="step"><p>Over time, the effect persists: you earn more interest in each successive year. Your money grows exponentially.</p></div>
-            <div class="step"><p>How often interest is applied, known as the <strong>compounding frequency</strong>, matters. The more often compounding occurs, the faster your money grows. Say that instead of once a year, the interest is applied to your savings account every month. After 50 years, your balance would be <strong>$12,119</strong>, compared with $11,467 when interest is applied once a year.</p></div>
+            <div class="step"><p>If you let your money grow, in the second year, the 5% interest applies to both the initial $1,000 you put in and the $50 interest you earned in the first year. So after year two, your balance would be <strong>$1,102.50</strong>.</p></div>
+            <div class="step"><p>Over time, the effect persists: you earn more interest every year. Your money grows exponentially.</p></div>
+            <div class="step"><p>The interest rate you earn changes how your money grows. At 4% instead of 5%, your balance after 50 years would be <strong>$7,107</strong>.</p></div>
+            <div class="step"><p>At 6%, it would be <strong>$18,420</strong>.</p></div>
+            <div class="step"><p>How often interest is applied, known as the <strong>compounding frequency</strong>, also matters. The more often compounding occurs, the faster your money grows. Say that, at 5%, the interest is applied to your savings account every month instead of once a year. After 50 years, your balance would be <strong>$12,119</strong>, compared with $11,467 when interest is applied once a year.</p></div>
           </div>
 
           <div class="stage">
             <div class="sticky">
               <svg id="sb-svg" viewBox="0 0 560 400" role="img" aria-labelledby="sb-svgdesc">
-                <desc id="sb-svgdesc">Chart that changes with the lesson. Step 1: a $1,000 bar today and a $1,050 bar after one year. Step 2: a third bar after two years at $1,102.50. A brace spans the whole one-year bar, showing 5% of the full $1,050 is $52.50. A magnifying glass zooms in on the top of the two-year bar to show the $2.50 of interest on interest. Step 3: a stacked area chart of $1,000 at 5% growing to $11,467.40 over 50 years: $1,000 you put in, $2,500 of interest on your $1,000, and $7,967 of interest on interest. Step 4: two stacked bars after 50 years, interest added once a year ($11,467) and monthly ($12,119); the $652 difference is all interest on interest.</desc>
+                <desc id="sb-svgdesc">Chart that changes with the lesson. Step 1: a $1,000 bar today and a $1,050 bar after one year. Step 2: a third bar after two years at $1,102.50. A brace spans the whole one-year bar, showing 5% of the full $1,050 is $52.50. A magnifying glass zooms in on the top of the two-year bar to show the $2.50 of interest on interest. Step 3: a stacked area chart of $1,000 at 5% growing to $11,467.40 over 50 years: $1,000 you put in, $2,500 of interest on your $1,000, and $7,967 of interest on interest. Step 4: the same chart at 4%, ending at $7,107, with a grey line for 5% ending at $11,467. Step 5: the scale stretches to $20,000 and the chart rises to 6%, ending at $18,420, with grey lines for 4% and 5%. Step 6: two stacked bars after 50 years, interest added once a year ($11,467) and monthly ($12,119); the $652 difference is all interest on interest.</desc>
                 <defs>
                   <clipPath id="sb-lensClip"><circle id="sb-lensClipC" r="78"/></clipPath>
                 </defs>
@@ -1513,6 +1561,7 @@ body.vlook .calc h2{font-size:22px}
                   <text id="sb-l1000" text-anchor="middle" font-size="16" font-weight="700" fill="#0c3441">$1,000</text>
                   <text id="sb-l1050" text-anchor="middle" font-size="16" font-weight="700" fill="#0c3441">$1,050</text>
                   <text id="sb-l1102" text-anchor="middle" font-size="16" font-weight="700" fill="#0c3441">$1,102.50</text>
+                  <text id="sb-l250" font-size="15" font-weight="700" fill="#7d5f22" opacity="0">+$2.50</text>
                   <text id="sb-lPlus" font-size="14" font-weight="700" fill="#14614f">+$50</text>
 
                   <g id="sb-braces">
@@ -1536,6 +1585,7 @@ body.vlook .calc h2{font-size:22px}
                 <g id="sb-area">
                   <path id="sb-aP" fill="#0c3441"/><path id="sb-aS" fill="#14614f"/><path id="sb-aI" fill="#C9A35B"/>
                   <g id="sb-endLabels"></g>
+                  <g id="sb-refs"></g><g id="sb-rateLabels"></g>
                   <line id="sb-cur" stroke="#0c3441" stroke-width="1.5"/>
                   <circle id="sb-dot" r="5" fill="#fff" stroke="#0c3441" stroke-width="2"/>
                   <g id="sb-ro">
@@ -1557,15 +1607,15 @@ body.vlook .calc h2{font-size:22px}
           </div>
         </div>
         <h3>Where else compounding shows up</h3>
-        <p>The same idea applies when you invest, with some kinds of debt, and with inflation.</p>
+        <p>Compounding also applies to investments, where it can work in your favor, and to some kinds of debt and to inflation, where it can work against you.</p>
         <p class="sublab">When you invest</p>
         <p>When you invest in the stock market, your money grows through investment returns (like dividends and rising stock prices) rather than a fixed interest rate. Returns that stay invested earn returns of their own, often called <strong>compound growth</strong>. But returns change from year to year, so growth isn't steady or guaranteed and losses can compound too.</p>
         <p class="sublab">When you borrow</p>
-        <p><strong>Compounding can also work against you</strong>. When you carry a balance on a credit card or a line of credit, interest is calculated on the unpaid balance and added to what you owe. The next month, you're charged interest on that larger balance. If your payments don't cover the new interest, your debt grows faster over time.</p>
+        <p>When you carry a balance on a credit card or a line of credit, interest is calculated on the unpaid balance and added to what you owe. The next month, you're charged interest on that larger balance. If your payments don't cover the new interest, your debt grows faster over time.</p>
         <a class="sign" href="#">
           <span class="sname">What do credit cards really cost?</span></a>
         <p class="sublab">When prices rise</p>
-        <p>Inflation, prices increasing over time, compounds the same way. Each year's price increase builds on prices that have already gone up, so a rate of 2% or 3% a year adds up over time, and the same amount of money buys less.</p>
+        <p>Inflation, the general rise in prices over time, also compounds. Each year's price increase builds on prices that have already gone up, so a rate of 2% or 3% a year adds up over time, and the same amount of money buys less.</p>
         <a class="sign" href="#">
           <span class="sname">What is inflation and why does it matter?</span></a>
         <div class="callout"><span class="ctitle">Tip: Rule of 72</span>
@@ -1573,20 +1623,6 @@ body.vlook .calc h2{font-size:22px}
           <div class="formula r72"><span class="frac"><span class="num">72</span><span class="den">annual rate</span></span><span class="op">&asymp;</span><span class="word">years to double</span></div>
           <p>At 5% interest, money doubles in about 14 years. If inflation is 2% a year, prices double in about 36 years.</p>
         </div>
-        <details class="math">
-          <summary>The math behind compounding</summary>
-          <div class="dbody">
-            <div class="formula"><var>FV</var><span class="op">=</span><var>C</var><span class="op">&times;</span><span class="grp"><span class="par">(</span>1<span class="op">+</span><span class="frac"><span class="num"><var>r</var></span><span class="den"><var>n</var></span></span><span class="par">)</span><sup class="pow"><var>nT</var></sup></span></div>
-            <p>This is called the Future Value formula and it can be used to find the value of an amount in the future. Key components:</p>
-            <ul>
-              <li>The initial amount (<var>C</var>, for cash flow)</li>
-              <li>The annual interest rate (<var>r</var>)</li>
-              <li>How many times a year interest is added (<var>n</var>, for compounding frequency). For example, <var>n</var> = 1 if interest is added once a year, or 12 if it is added monthly.</li>
-              <li>Time in years (<var>T</var>)</li>
-            </ul>
-            <p>Each component plays a role: the larger the initial amount, the higher the interest rate, the more often interest is added, and the longer the time, the greater the future amount will be.</p>
-          </div>
-        </details>
       </article>
 
       <!-- Outside every data-edit region on purpose: editor.js never sees it,
@@ -1613,14 +1649,16 @@ body.vlook .calc h2{font-size:22px}
               <span class="csuf">years</span></div>
           </div>
           <div class="cfield">
-            <label for="ci-freq">Compounding frequency</label>
-            <select class="csel" id="ci-freq">
+            <span class="clabwrap"><label for="ci-freq"><span class="cww">Compounding </span>frequency</label><button type="button" class="cinfo" id="ci-freq-info" aria-expanded="false"
+                aria-controls="ci-freq-tip" aria-label="What is compounding frequency?">i</button></span>
+            <select class="csel" id="ci-freq" aria-describedby="ci-freq-tip">
               <option value="1" selected>Once a year</option>
               <option value="4">Quarterly</option>
               <option value="12">Monthly</option>
               <option value="365">Daily</option>
             </select>
           </div>
+          <p class="cfhint" id="ci-freq-tip" hidden>How often interest is added to the balance.</p>
         </div>
 
         <div class="cout" aria-live="polite">
@@ -1631,9 +1669,9 @@ body.vlook .calc h2{font-size:22px}
 
         <div class="cfig">
           <div class="clegend">
-            <span class="ckey kc"></span><span>Initial amount</span>
-            <span class="ckey ks"></span><span>Interest on initial amount</span>
-            <span class="ckey ki"></span><span>Interest on interest</span>
+            <span class="citem"><span class="ckey kc"></span>Initial amount</span>
+            <span class="citem"><span class="ckey ks"></span>Interest on initial amount</span>
+            <span class="citem"><span class="ckey ki"></span>Interest on interest</span>
           </div>
           <svg id="ci-chart" viewBox="0 0 460 252" role="img"
                aria-label="Balance by year, split into the initial amount, interest on the initial amount, and interest on interest"></svg>
@@ -1641,6 +1679,24 @@ body.vlook .calc h2{font-size:22px}
 
         <button type="button" class="creset" id="ci-reset">Reset</button>
       </section>
+
+      <!-- The math accordion sits after the calculator, in its own editable region. -->
+      <div class="prose mathafter" data-edit="math">
+        <details class="math">
+          <summary>The math behind compounding</summary>
+          <div class="dbody">
+            <div class="formula"><var>FV</var><span class="op">=</span><var>C</var><span class="op">&times;</span><span class="grp"><span class="par">(</span>1<span class="op">+</span><span class="frac"><span class="num"><var>r</var></span><span class="den"><var>n</var></span></span><span class="par">)</span><sup class="pow"><var>nT</var></sup></span></div>
+            <p>This is called the Future Value formula and it can be used to find the value of an amount in the future. Key components:</p>
+            <ul>
+              <li>The initial amount (<var>C</var>, for cash flow)</li>
+              <li>The annual interest rate (<var>r</var>)</li>
+              <li>How many times a year interest is added (<var>n</var>, for compounding frequency). For example, <var>n</var> = 1 if interest is added once a year, or 12 if it is added monthly.</li>
+              <li>Time in years (<var>T</var>)</li>
+            </ul>
+            <p>Each component plays a role: the larger the initial amount, the higher the interest rate, the more often interest is added, and the longer the time, the greater the future amount will be.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -1673,12 +1729,18 @@ body.vlook .calc h2{font-size:22px}
 </footer>
 
 <script>
-/* Scrolling chart (from index 16, "Version B"): one chart that changes as the
-   reader scrolls the three steps inside the box. */
+/* Scrolling chart: one chart that changes as the reader scrolls the steps.
+   Wide screens: the steps sit in a column beside a pinned chart.
+   700px and narrower: the chart is pinned under the header at full width, the
+   steps scroll up beneath it as cards, and the chart is drawn with its own
+   geometry so its labels stay readable (a shrunken desktop chart puts the
+   text at 8 or 9px). */
 (() => {
-if (!document.querySelector("[data-sb]")) return;
+const root = document.querySelector("[data-sb]");
+if (!root) return;
 const NS = "http://www.w3.org/2000/svg";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const narrowQ = matchMedia("(max-width: 700px)");
 const $ = (id) => document.getElementById("sb-" + id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1687,6 +1749,8 @@ const money = (n) => {
   const cents = Math.abs(n - Math.round(n)) >= 0.005;
   return n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 };
+// Axis labels: full on wide screens, short ($12K) on narrow ones.
+const tick = (v) => G.narrow && v >= 1000 ? "$" + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "K" : money(v);
 const el = (tag, attrs, parent, text) => {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -1696,105 +1760,156 @@ const el = (tag, attrs, parent, text) => {
 const set = (id, attrs) => { const e = typeof id === "string" ? $(id) : id; for (const k in attrs) e.setAttribute(k, attrs[k]); };
 
 // Copy HTML can carry the built chart and the active step back in; clear what this script adds.
-["axBal", "axArea", "lensInner", "endLabels", "dots", "freq"].forEach((id) => { $(id).textContent = ""; });
-document.querySelectorAll("[data-sb] .step.active").forEach((s) => s.classList.remove("active"));
+const BUILT = ["axBal", "axArea", "lensInner", "endLabels", "refs", "rateLabels", "freq"];
+BUILT.concat("dots").forEach((id) => { $(id).textContent = ""; });
+root.querySelectorAll(".step.active").forEach((s) => s.classList.remove("active"));
+// Remember each fixed label's size so the narrow layout can scale it.
+$("svg").querySelectorAll("text").forEach((t) => { t.dataset.fs = t.getAttribute("font-size"); });
 
-const L = 64, R = 530, RA = 392, T = 40, B = 330, H = B - T;
+const GEO = {
+  wide:   { narrow: false, W: 560, VH: 400, L: 64, R: 530, RA: 392, FS: 1,
+            BW1: 100, BW2: 60, X1: [120, 84], X2: [290, 180], X3: 336, FX: [150, 330], FW: 90, roW: 116 },
+  narrow: { narrow: true, W: 400, VH: 380, L: 50, R: 388, RA: 300, FS: 1.22,
+            BW1: 84, BW2: 46, X1: [78, 58], X2: [228, 134], X3: 284, FX: [88, 226], FW: 72, roW: 136 }
+};
+let G = GEO.wide;
+const T = 40, B = 330, H = B - T;
+const fs = (n) => +(n * G.FS).toFixed(1);
 const yB = (v) => B - v / 1200 * H;
-const yA = (v) => B - v / 12000 * H;
-const xA = (t) => L + t / 50 * (RA - L);
-const bal = (t) => 1000 * Math.pow(1.05, t);
+// The area chart's scale and rate can change (steps 4 and 5), so both are variables.
+let amax = 12000, rateNow = 0.05;
+const yA = (v) => B - v / amax * H;
+const xA = (t) => G.L + t / 50 * (G.RA - G.L);
+const yF = (v) => B - v / 13000 * H;
+const balR = (t, r) => 1000 * Math.pow(1 + r, t);
+const bal = (t) => balR(t, rateNow);
 const hN = 1000 / 1200 * H, hC = 50 / 1200 * H;
-
-// Bar layout: step 1 uses two wide bars; step 2 narrows them to fit a third bar, braces and the lens.
-const BW1 = 100, BW2 = 60, X3 = 336;
 const LX = 478, LY = 172, LR = 78;
 
-function axis(g, ticks, yf, right = R) {
+function axis(g, ticks, yf, right) {
   ticks.forEach((v) => {
-    el("line", { x1: L, x2: right, y1: yf(v), y2: yf(v), stroke: v ? "#E1E5E4" : "#5B6B73" }, g);
-    el("text", { x: L - 8, y: yf(v) + 5, "text-anchor": "end", "font-size": 13, fill: "#5B6B73" }, g, money(v));
+    el("line", { x1: G.L, x2: right, y1: yf(v), y2: yf(v), stroke: v ? "#E1E5E4" : "#5B6B73" }, g);
+    el("text", { x: G.L - 8, y: yf(v) + 5, "text-anchor": "end", "font-size": fs(13), fill: "#5B6B73" }, g, tick(v));
   });
 }
-axis($("axBal"), [0, 400, 800, 1200], yB);
-const xl = (t) => el("text", { y: B + 22, "text-anchor": "middle", "font-size": 14, fill: "#5B6B73" }, $("axBal"), t);
-const xl1 = xl("Today"), xl2 = xl("After 1 year"), xl3 = xl("After 2 years");
-
-axis($("axArea"), [0, 4000, 8000, 12000], yA, RA);
-[0, 10, 20, 30, 40, 50].forEach((t) => el("text", { x: xA(t), y: B + 22, "text-anchor": "middle", "font-size": 13, fill: "#5B6B73" }, $("axArea"), t));
-el("text", { x: (L + RA) / 2, y: B + 42, "text-anchor": "middle", "font-size": 13, fill: "#5B6B73" }, $("axArea"), "Years");
-
 function brace(x, y1, y2) {
   const w = Math.min(7, (y2 - y1) / 4), m = (y1 + y2) / 2;
   return `M${x} ${y1} q${w} 0 ${w} ${w} V${m - w} q0 ${w} ${w} ${w} q${-w} 0 ${-w} ${w} V${y2 - w} q0 ${w} ${-w} ${w}`;
 }
-
-// Static lens: ring on top of bar 3, dashed link, and a zoomed view of the top of the bar.
-(function buildLens() {
-  const rx = X3 + BW2 / 2, ry = yB(1100);
-  const dx = LX - rx, dy = LY - ry, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
-  set("ring", { cx: rx, cy: ry });
-  set("lensLink", { x1: rx + ux * 16, y1: ry + uy * 16, x2: LX - ux * LR, y2: LY - uy * LR });
-  set("handle", { x1: LX + LR * .72, y1: LY + LR * .72, x2: LX + LR * .72 + 16, y2: LY + LR * .72 + 16 });
-  ["lensBg", "lensRim", "lensClipC"].forEach((id) => set(id, { cx: LX, cy: LY }));
-  set("lensCap", { x: LX - 8, y: LY + LR + 24 });
-
-  const zy = (v) => LY + (1092 - v) * 2.4;
-  const g = $("lensInner"), bx = LX - 44, bw = 52;
-  el("rect", { x: bx, y: zy(1100), width: bw, height: LR * 2, fill: "#14614f" }, g);
-  el("rect", { x: bx, y: zy(1102.5), width: bw, height: zy(1100) - zy(1102.5), fill: "#C9A35B" }, g);
-  el("text", { x: bx + bw + 8, y: zy(1101.25) + 5, "font-size": 15, "font-weight": 700, fill: "#7d5f22" }, g, "+$2.50");
-})();
-
-// Direct labels at the end of each band replace the legend on the final chart.
-const endBands = [
-  { mid: 500, amount: "$1,000", label: "the $1,000 you put in", color: "#0c3441", sw: "#0c3441" },
-  { mid: 2250, amount: "$2,500", label: "interest on your $1,000", color: "#14614f", sw: "#14614f" },
-  { mid: 7483, amount: "$7,967", label: "interest on interest", color: "#7d5f22", sw: "#C9A35B" }
-];
-const endLabelGroups = endBands.map((b) => {
-  const g = el("g", { opacity: 0 }, $("endLabels"));
-  const y = yA(b.mid);
-  el("rect", { x: RA + 12, y: y - 13, width: 4, height: 30, rx: 2, fill: b.sw }, g);
-  el("text", { x: RA + 24, y: y + 1, "font-size": 17, "font-weight": 700, fill: b.color }, g, b.amount);
-  el("text", { x: RA + 24, y: y + 17, "font-size": 13, fill: "#5B6B73" }, g, b.label);
-  return g;
-});
-
 function band(t1, lo, hi) {
   const pts = [], n = Math.max(2, Math.ceil(t1 * 4));
   for (let i = 0; i <= n; i++) { const t = t1 * i / n; pts.push(xA(t).toFixed(1) + "," + yA(hi(t)).toFixed(1)); }
   for (let i = n; i >= 0; i--) { const t = t1 * i / n; pts.push(xA(t).toFixed(1) + "," + yA(lo(t)).toFixed(1)); }
   return "M" + pts.join("L") + "Z";
 }
+// Steps 4 and 5: grey lines for the rates already shown, each labelled at its end.
+function curve(r) {
+  const pts = [];
+  for (let i = 0; i <= 100; i++) { const t = i / 2; pts.push(xA(t).toFixed(1) + "," + yA(balR(t, r)).toFixed(1)); }
+  return "M" + pts.join("L");
+}
 
-// Step 4: once a year vs monthly after 50 years, as stacked bars.
-const yF = (v) => B - v / 13000 * H;
-const FREQ = [
-  { x: 150, label: "Once a year", top: 1000 * Math.pow(1.05, 50) },
-  { x: 330, label: "Monthly", top: 1000 * Math.pow(1 + .05 / 12, 600) }
+// Everything drawn by script, for the current geometry. Rebuilt if the
+// screen crosses the 700px line (a phone turned sideways, a resized window).
+let xl1, xl2, xl3, areaTicks, endLabelGroups, REFS, curLab, curAmt, curRate, freqParts, gap;
+const endBands = [
+  { mid: 500, amount: "$1,000", label: "the $1,000 you put in", color: "#0c3441", sw: "#0c3441" },
+  { mid: 2250, amount: "$2,500", label: "interest on your $1,000", color: "#14614f", sw: "#14614f" },
+  { mid: 7483, amount: "$7,967", label: "interest on interest", color: "#7d5f22", sw: "#C9A35B" }
 ];
-const FW = 90;
-const freqParts = (() => {
-  const g = $("freq");
-  axis(g, [0, 4000, 8000, 12000], yF);
-  return FREQ.map((f) => {
-    el("text", { x: f.x + FW / 2, y: B + 22, "text-anchor": "middle", "font-size": 14, fill: "#5B6B73" }, g, f.label);
+function build(narrow) {
+  G = narrow ? GEO.narrow : GEO.wide;
+  BUILT.forEach((id) => { $(id).textContent = ""; });
+  $("svg").setAttribute("viewBox", `0 0 ${G.W} ${G.VH}`);
+  $("svg").querySelectorAll("text[data-fs]").forEach((t) => t.setAttribute("font-size", fs(+t.dataset.fs)));
+  set("title", { x: G.L });
+  const hdr = document.querySelector("header.top");
+  root.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px");
+
+  axis($("axBal"), [0, 400, 800, 1200], yB, G.R);
+  const xl = (t) => el("text", { y: B + 22, "text-anchor": "middle", "font-size": fs(14), fill: "#5B6B73" }, $("axBal"), t);
+  xl1 = xl("Today"); xl2 = xl("After 1 year"); xl3 = xl("After 2 years");
+
+  areaTicks = [0, 4000, 8000, 12000, 16000, 20000].map((v) => ({
+    v,
+    ln: el("line", { x1: G.L, x2: G.RA, stroke: v ? "#E1E5E4" : "#5B6B73" }, $("axArea")),
+    tx: el("text", { x: G.L - 8, "text-anchor": "end", "font-size": fs(13), fill: "#5B6B73" }, $("axArea"), tick(v))
+  }));
+  [0, 10, 20, 30, 40, 50].forEach((t) => el("text", { x: xA(t), y: B + 22, "text-anchor": "middle", "font-size": fs(13), fill: "#5B6B73" }, $("axArea"), t));
+  el("text", { x: (G.L + G.RA) / 2, y: B + 42, "text-anchor": "middle", "font-size": fs(13), fill: "#5B6B73" }, $("axArea"), "Years");
+
+  // Wide: a magnifying glass zooms in on the top of bar 3. Narrow: no room for
+  // it, so the $2.50 is labelled beside the bar instead.
+  if (!G.narrow) {
+    const rx = G.X3 + G.BW2 / 2, ry = yB(1100);
+    const dx = LX - rx, dy = LY - ry, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+    set("ring", { cx: rx, cy: ry });
+    set("lensLink", { x1: rx + ux * 16, y1: ry + uy * 16, x2: LX - ux * LR, y2: LY - uy * LR });
+    set("handle", { x1: LX + LR * .72, y1: LY + LR * .72, x2: LX + LR * .72 + 16, y2: LY + LR * .72 + 16 });
+    ["lensBg", "lensRim", "lensClipC"].forEach((id) => set(id, { cx: LX, cy: LY }));
+    set("lensCap", { x: LX - 8, y: LY + LR + 24 });
+    const zy = (v) => LY + (1092 - v) * 2.4;
+    const g = $("lensInner"), bx = LX - 44, bw = 52;
+    el("rect", { x: bx, y: zy(1100), width: bw, height: LR * 2, fill: "#14614f" }, g);
+    el("rect", { x: bx, y: zy(1102.5), width: bw, height: zy(1100) - zy(1102.5), fill: "#C9A35B" }, g);
+    el("text", { x: bx + bw + 8, y: zy(1101.25) + 5, "font-size": 15, "font-weight": 700, fill: "#7d5f22" }, g, "+$2.50");
+  }
+
+  // Direct labels at the end of each band. Narrow screens show the amounts
+  // only and keep the legend for the names.
+  endLabelGroups = endBands.map((b) => {
+    const g = el("g", { opacity: 0 }, $("endLabels"));
+    el("rect", { x: G.RA + 12, y: G.narrow ? -12 : -13, width: 4, height: G.narrow ? 24 : 30, rx: 2, fill: b.sw }, g);
+    el("text", { x: G.RA + 24, y: G.narrow ? 7 : 1, "font-size": fs(17), "font-weight": 700, fill: b.color }, g, b.amount);
+    if (!G.narrow) el("text", { x: G.RA + 24, y: 17, "font-size": 13, fill: "#5B6B73" }, g, b.label);
+    g.mid = b.mid;
+    return g;
+  });
+
+  // A white halo under each grey line keeps it visible on any band of the area.
+  REFS = [0.04, 0.05].map((r) => {
+    const g = el("g", { opacity: 0 }, $("refs"));
+    const halo = el("path", { fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linejoin": "round", opacity: .9 }, g);
+    const line = el("path", { fill: "none", stroke: "#5B6B73", "stroke-width": 2, "stroke-dasharray": "5 4" }, g);
+    const lab = el("g", {}, $("rateLabels"));
+    el("text", { x: G.RA + 12, y: 1, "font-size": fs(15), "font-weight": 700, fill: "#5B6B73" }, lab, money(Math.round(balR(50, r))));
+    el("text", { x: G.RA + 12, y: 1 + fs(16), "font-size": fs(13), fill: "#5B6B73" }, lab, "at " + Math.round(r * 100) + "%");
+    return { r, g, halo, line, lab };
+  });
+  curLab = el("g", {}, $("rateLabels"));
+  curAmt = el("text", { x: G.RA + 12, y: 1, "font-size": fs(17), "font-weight": 700, fill: "#0c3441" }, curLab);
+  curRate = el("text", { x: G.RA + 12, y: 1 + fs(16), "font-size": fs(13), fill: "#5B6B73" }, curLab);
+
+  // Step 6: once a year vs monthly after 50 years, as stacked bars.
+  const FREQ = [
+    { x: G.FX[0], label: "Once a year", top: 1000 * Math.pow(1.05, 50) },
+    { x: G.FX[1], label: "Monthly", top: 1000 * Math.pow(1 + .05 / 12, 600) }
+  ];
+  const g = $("freq"), FW = G.FW;
+  axis(g, [0, 4000, 8000, 12000], yF, G.R);
+  freqParts = FREQ.map((f) => {
+    el("text", { x: f.x + FW / 2, y: B + 22, "text-anchor": "middle", "font-size": fs(14), fill: "#5B6B73" }, g, f.label);
     return {
       f,
       p: el("rect", { x: f.x, width: FW, fill: "#0c3441" }, g),
       c: el("rect", { x: f.x, width: FW, fill: "#14614f" }, g),
       i: el("rect", { x: f.x, width: FW, fill: "#C9A35B" }, g),
-      t: el("text", { x: f.x + FW / 2, "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: "#0c3441" }, g, money(Math.round(f.top)))
+      t: el("text", { x: f.x + FW / 2, "text-anchor": "middle", "font-size": fs(16), "font-weight": 700, fill: "#0c3441" }, g, money(Math.round(f.top)))
     };
   });
-})();
-const gap = el("g", {}, $("freq"));
-const gapLine = el("line", { x1: FREQ[0].x + FW, x2: FREQ[1].x + FW + 6, y1: yF(FREQ[0].top), y2: yF(FREQ[0].top), stroke: "#7d5f22", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, gap);
-el("text", { x: FREQ[1].x + FW + 10, y: (yF(FREQ[0].top) + yF(FREQ[1].top)) / 2 + 5, "font-size": 15, "font-weight": 700, fill: "#7d5f22" }, gap, "+" + money(Math.round(FREQ[1].top - FREQ[0].top)));
+  gap = el("g", {}, g);
+  el("line", { x1: FREQ[0].x + FW, x2: FREQ[1].x + FW + 6, y1: yF(FREQ[0].top), y2: yF(FREQ[0].top), stroke: "#7d5f22", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, gap);
+  el("text", { x: FREQ[1].x + FW + 10, y: (yF(FREQ[0].top) + yF(FREQ[1].top)) / 2 + 5, "font-size": fs(15), "font-weight": 700, fill: "#7d5f22" }, gap, "+" + money(Math.round(FREQ[1].top - FREQ[0].top)));
+}
 
 function render(s) {
   const f = s.freq, ar = s.areaOn * (1 - f), lay = s.lay;
+  amax = s.ymax; rateNow = s.rate / 100;
+  areaTicks.forEach((k) => {
+    const y = yA(k.v), op = clamp(1 - (k.v - amax) / 4000);
+    set(k.ln, { y1: y, y2: y, opacity: op });
+    set(k.tx, { y: y + 5, opacity: op });
+  });
   $("axBal").setAttribute("opacity", 1 - s.areaOn);
   $("axArea").setAttribute("opacity", ar);
   $("title").textContent = f > 0.5 ? "Your balance after 50 years" : s.areaOn > 0.5 ? "Your balance over 50 years" : "Your balance";
@@ -1808,7 +1923,8 @@ function render(s) {
   });
   gap.setAttribute("opacity", clamp(f * 3 - 2));
 
-  const bw = lerp(BW1, BW2, lay), x1 = lerp(120, 84, lay), x2 = lerp(290, 180, lay);
+  const BW2 = G.BW2, X3 = G.X3;
+  const bw = lerp(G.BW1, BW2, lay), x1 = lerp(G.X1[0], G.X1[1], lay), x2 = lerp(G.X2[0], G.X2[1], lay);
   const top = B - hN;
 
   set("navy1", { x: x1, y: top, width: bw, height: hN });
@@ -1831,57 +1947,86 @@ function render(s) {
   set("new3", { x: X3, y: yB(1100) - off, width: BW2, height: hC });
   set("gold3", { x: X3, y: yB(1102.5) - off, width: BW2, height: yB(1100) - yB(1102.5) });
   $("new3g").setAttribute("opacity", clamp(s.new3 * 3));
-  set("l1102", { x: X3 + BW2 / 2, y: yB(1102.5) - off - 10 - 14 * s.loupe, opacity: clamp(s.new3 * 2 - 1) });
+  set("l1102", { x: X3 + BW2 / 2, y: yB(1102.5) - off - 10 - (G.narrow ? 0 : 14 * s.loupe), opacity: clamp(s.new3 * 2 - 1) });
+  set("l250", { x: X3 + BW2 + 6, y: yB(1100) + 6, opacity: G.narrow ? s.loupe : 0 });
 
   const bx = x2 + bw + 5;
   $("bBig").setAttribute("d", brace(bx, yB(1050) + 1, B - 1));
   const bm = (yB(1050) + B) / 2;
-  set("bBigT1", { x: bx + 14, y: bm - 4 }); set("bBigT2", { x: bx + 14, y: bm + 15 });
+  set("bBigT1", { x: bx + 14, y: bm - 4 }); set("bBigT2", { x: bx + 14, y: bm + fs(15) });
   set("braces", { opacity: s.braces, transform: `translate(${(1 - s.braces) * -8} 0)` });
 
   const sc = lerp(.7, 1, s.loupe);
-  set("loupe", { opacity: s.loupe, transform: `translate(${LX} ${LY}) scale(${sc}) translate(${-LX} ${-LY})` });
+  set("loupe", { opacity: G.narrow ? 0 : s.loupe, transform: `translate(${LX} ${LY}) scale(${sc}) translate(${-LX} ${-LY})` });
 
   const t = Math.max(0.001, s.year);
   $("aP").setAttribute("d", band(t, () => 0, () => 1000));
-  $("aS").setAttribute("d", band(t, () => 1000, (u) => 1000 + 50 * u));
-  $("aI").setAttribute("d", band(t, (u) => 1000 + 50 * u, bal));
+  $("aS").setAttribute("d", band(t, () => 1000, (u) => 1000 + 1000 * rateNow * u));
+  $("aI").setAttribute("d", band(t, (u) => 1000 + 1000 * rateNow * u, bal));
   const cx = xA(s.year), cy = yA(bal(s.year));
   set("cur", { x1: cx, x2: cx, y1: cy, y2: B });
   set("dot", { cx, cy });
   const done = clamp(s.year - 49);
-  endLabelGroups.forEach((g) => g.setAttribute("opacity", done));
-  const yr = Math.round(s.year);
-  const rbx = clamp(cx - 140, L + 4, RA - 120);
-  const rby = clamp(cy - 56, T + 4, B - 60);
-  set("roBg", { x: rbx, y: rby, width: 116 });
-  set("roYr", { x: rbx + 10, y: rby + 17 }); $("roYr").textContent = "YEAR " + yr;
-  set("roBal", { x: rbx + 10, y: rby + 36 }); $("roBal").textContent = money(Math.round(bal(yr) * 100) / 100);
+  endLabelGroups.forEach((g) => set(g, { opacity: done * (1 - s.cmp), transform: `translate(0 ${yA(g.mid)})` }));
+  REFS.forEach((q) => {
+    const op = q.r === 0.04 ? s.refLo : s.ref5;
+    set(q.g, { opacity: op });
+    const d = curve(q.r); q.halo.setAttribute("d", d); q.line.setAttribute("d", d);
+    set(q.lab, { opacity: op, transform: `translate(0 ${yA(balR(50, q.r))})` });
+  });
+  const rShown = Math.round(s.rate * 10) / 10;
+  curAmt.textContent = money(Math.round(balR(50, rateNow)));
+  curRate.textContent = "at " + rShown + "%";
+  set(curLab, { opacity: s.cmp, transform: `translate(0 ${yA(balR(50, rateNow))})` });
+  $("ro").setAttribute("opacity", 1 - s.cmp);
+  const yr = Math.round(s.year), roW = G.roW, roH = G.narrow ? 52 : 44;
+  const rbx = clamp(cx - roW - 24, G.L + 4, G.RA - roW - 4);
+  const rby = clamp(cy - roH - 12, T + 4, B - roH - 16);
+  set("roBg", { x: rbx, y: rby, width: roW, height: roH });
+  set("roYr", { x: rbx + 10, y: rby + fs(17) }); $("roYr").textContent = "YEAR " + yr;
+  set("roBal", { x: rbx + 10, y: rby + fs(36) }); $("roBal").textContent = money(Math.round(bal(yr) * 100) / 100);
 }
 
-const legends = [["lgInk", "lgGreen"], ["lgInk", "lgGreen", "lgGold"], [], ["lgInk", "lgGreen", "lgGold"]];
+// Legends per step. Step 3 uses direct labels on wide screens; narrow screens
+// show amounts only there, so they keep the legend.
+const ALL = ["lgInk", "lgGreen", "lgGold"];
+const legendFor = (i) => [["lgInk", "lgGreen"], ALL, G.narrow ? ALL : [], ALL, ALL, ALL][i];
 function showLegend(i) {
-  ["lgInk", "lgGreen", "lgGold"].forEach((id) => { $(id).hidden = !legends[i].includes(id); });
-  $("legend").style.opacity = legends[i].length ? 1 : 0;
+  const on = legendFor(i);
+  ALL.forEach((id) => { $(id).hidden = !on.includes(id); });
+  $("legend").style.opacity = on.length ? 1 : 0;
 }
 
 const step2Done = { lay: 1, cap: 1, grow3: 1, braces: 1, new3: 1, loupe: 1 };
+const at5 = { rate: 5, ymax: 12000, cmp: 0, refLo: 0, ref5: 0 };
 function phasesFor(i) {
-  if (i === 0) return [{ to: { lay: 0, cap: 1, grow3: 0, braces: 0, new3: 0, loupe: 0, areaOn: 0, year: 0, freq: 0 }, d: 900 }];
+  if (i === 0) return [{ to: { lay: 0, cap: 1, grow3: 0, braces: 0, new3: 0, loupe: 0, areaOn: 0, year: 0, freq: 0, ...at5 }, d: 900 }];
   if (i === 1) {
-    if (state.loupe > 0.99) return [{ to: { areaOn: 0, year: 0, freq: 0 }, d: 700 }];
+    if (state.loupe > 0.99) return [{ to: { areaOn: 0, year: 0, freq: 0, ...at5 }, d: 700 }];
     return [
-      { to: { areaOn: 0, year: 0, freq: 0, cap: 1, lay: 1, grow3: 1, braces: 0, new3: 0, loupe: 0 }, d: 800 },
+      { to: { ...at5, areaOn: 0, year: 0, freq: 0, cap: 1, lay: 1, grow3: 1, braces: 0, new3: 0, loupe: 0 }, d: 800 },
       { to: { braces: 1 }, d: 500 },
       { to: { new3: 1 }, d: 700 },
       { to: { loupe: 1 }, d: 600 }
     ];
   }
-  if (i === 2) return [{ to: { ...step2Done, areaOn: 1, freq: 0 }, d: 600 }, { to: { year: 50 }, d: 2400, linear: true }];
-  return [{ to: { ...step2Done, areaOn: 1, year: 50, freq: 1 }, d: 1000 }];
+  if (i === 2) return [{ to: { ...step2Done, ...at5, areaOn: 1, freq: 0 }, d: 700 }, { to: { year: 50 }, d: 2400, linear: true }];
+  const onArea = { ...step2Done, areaOn: 1, year: 50, freq: 0 };
+  // Step 4: a grey line marks 5%, then the area drops to 4%.
+  if (i === 3) return [
+    { to: { ...onArea, cmp: 1, ref5: 1, refLo: 0 }, d: 500 },
+    { to: { rate: 4, ymax: 12000 }, d: 1200 }
+  ];
+  // Step 5: a grey line marks 4%, the scale stretches, then the area rises to 6%.
+  if (i === 4) return [
+    { to: { ...onArea, cmp: 1, ref5: 1, refLo: 1 }, d: 500 },
+    { to: { ymax: 20000 }, d: 800 },
+    { to: { rate: 6 }, d: 1200 }
+  ];
+  return [{ to: { ...step2Done, ...at5, areaOn: 1, year: 50, freq: 1 }, d: 1000 }];
 }
 
-const state = { lay: 0, cap: 0, grow3: 0, braces: 0, new3: 0, loupe: 0, areaOn: 0, year: 0, freq: 0 };
+const state = { lay: 0, cap: 0, grow3: 0, braces: 0, new3: 0, loupe: 0, areaOn: 0, year: 0, freq: 0, rate: 5, ymax: 12000, cmp: 0, refLo: 0, ref5: 0 };
 let gen = 0;
 function run(phases) {
   const my = ++gen;
@@ -1902,13 +2047,21 @@ function run(phases) {
   next();
 }
 
-const steps = [...document.querySelectorAll("[data-sb] .step")];
+// The reading line: the middle of the window on wide screens; on narrow
+// screens, the middle of the space below the pinned chart.
+function readLine() {
+  if (!G.narrow) return innerHeight / 2;
+  const sb = root.querySelector(".stage").getBoundingClientRect().bottom;
+  return (Math.max(0, sb) + innerHeight) / 2;
+}
+
+const steps = [...root.querySelectorAll(".step")];
 const dotBtns = steps.map((s, i) => {
   const b = document.createElement("button");
   b.type = "button"; b.setAttribute("aria-label", "Step " + (i + 1) + " of " + steps.length);
   b.addEventListener("click", () => {
     const r = s.getBoundingClientRect();
-    window.scrollTo({ top: scrollY + r.top - innerHeight / 2 + r.height / 2, behavior: reduce ? "auto" : "smooth" });
+    window.scrollTo({ top: scrollY + r.top + r.height / 2 - readLine(), behavior: reduce ? "auto" : "smooth" });
   });
   $("dots").appendChild(b); return b;
 });
@@ -1921,13 +2074,13 @@ function activate(i) {
   showLegend(i);
   run(phasesFor(i));
 }
-// The active step is the one whose middle is nearest the middle of the window.
+// The active step is the one whose middle is nearest the reading line.
 // A scroll check, not IntersectionObserver rootMargin, which browsers ignore
 // when the page is in a cross-origin frame (as it is on claude.ai).
 let queued = false;
 function pick() {
   queued = false;
-  const line = innerHeight / 2;
+  const line = readLine();
   let best = 0, bestD = Infinity;
   steps.forEach((s, j) => {
     const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - line);
@@ -1938,6 +2091,13 @@ function pick() {
 const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
+narrowQ.addEventListener("change", (e) => {
+  build(e.matches);
+  render(state);
+  if (active >= 0) showLegend(active);
+  onScroll();
+});
+build(narrowQ.matches);
 render(state);
 activate(0);
 })();
@@ -2048,6 +2208,16 @@ activate(0);
     var pos = Math.max(0, out.length - right);
     t.setSelectionRange(pos, pos);
   }
+
+  var info = $('ci-freq-info'), tip = $('ci-freq-tip');
+  info.addEventListener('click', function () {
+    var open = info.getAttribute('aria-expanded') !== 'true';
+    info.setAttribute('aria-expanded', open);
+    tip.hidden = !open;
+  });
+  info.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { info.setAttribute('aria-expanded', 'false'); tip.hidden = true; }
+  });
 
   F.start.addEventListener('input', group);
   for (var k in F) F[k].addEventListener(k === 'freq' ? 'change' : 'input', update);
